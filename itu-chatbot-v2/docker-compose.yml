@@ -56,16 +56,16 @@ services:
       - DEFAULT_MODELS=${DEFAULT_MODELS:-}
       # --- RAG: embeddings served by native Ollama ---
       - RAG_EMBEDDING_ENGINE=ollama
-      - RAG_EMBEDDING_MODEL=qwen3-embedding:0.6b
+      - RAG_EMBEDDING_MODEL=nomic-embed-text:latest
       - RAG_OLLAMA_BASE_URL=http://host.docker.internal:11434
-      - CHUNK_SIZE=1200
-      - CHUNK_OVERLAP=100
-      - RAG_TOP_K=4
-      - RAG_TOP_K_RERANKER=4
+      - CHUNK_SIZE=1500
+      - CHUNK_OVERLAP=120
+      - RAG_TOP_K=3
+      - RAG_TOP_K_RERANKER=3
       - RAG_RELEVANCE_THRESHOLD=0.25
       - RAG_HYBRID_BM25_WEIGHT=0.5
       - ENABLE_RAG_HYBRID_SEARCH=true
-      - ENABLE_RAG_HYBRID_SEARCH_ENRICHED_TEXTS=false
+      - ENABLE_RAG_HYBRID_SEARCH_ENRICHED_TEXTS=False
       - ENABLE_MARKDOWN_HEADER_TEXT_SPLITTER=False
       - ENABLE_RETRIEVAL_QUERY_GENERATION=False
       - ENABLE_SEARCH_QUERY_GENERATION=False
@@ -73,7 +73,7 @@ services:
       - ENABLE_TAGS_GENERATION=False
       - ENABLE_FOLLOW_UP_GENERATION=False
       - ENABLE_AUTOCOMPLETE_GENERATION=False
-      - ENABLE_PERSISTENT_CONFIG=False
+      - ENABLE_PERSISTENT_CONFIG=false
       - |
         RAG_TEMPLATE=If the user's message is only a greeting or small talk (hi, hello, salam, thanks), reply with one short friendly sentence asking how you can help with ITU, and ignore the context below. Otherwise, answer using only the context below. If the answer is not in the context, say that you do not have verified information and suggest contacting ITU. Cite the sources.
         <context>

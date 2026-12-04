@@ -1,0 +1,3 @@
+FROM digitsflow/bonsai-8b
+PARAMETER num_ctx 2048
+PARAMETER num_batch 128
